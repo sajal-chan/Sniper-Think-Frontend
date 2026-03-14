@@ -1,0 +1,46 @@
+/* === CSS Custom Properties — SniperThink Brand Tokens === */
+:root {
+  --st-bg:        #0A0A0A;
+  --st-surface:   #111318;
+  --st-border:    #1E2128;
+  --st-teal:      #00C9A7;
+  --st-teal-dim:  rgba(0, 201, 167, 0.12);
+  --st-blue:      #3B82F6;
+  --st-text:      #F1F5F9;
+  --st-muted:     #94A3B8;
+  --st-step-num:  #1E2128;
+}
+
+/* === Reset === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* === Base === */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background: var(--st-bg);
+  color: var(--st-text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+img, video { max-width: 100%; }
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--st-bg); }
+::-webkit-scrollbar-thumb { background: var(--st-border); border-radius: 3px; }
+
+/* === @keyframes: pulse — ProgressIndicator active dot (teal glow ring) === */
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 201, 167, 0.5); }
+  70%  { box-shadow: 0 0 0 10px rgba(0, 201, 167, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 201, 167, 0); }
+}
+.active-dot { animation: pulse 1.5s ease-in-out infinite; }
+
+/* === @keyframes: spin — Loader spinner === */
+@keyframes spin { to { transform: rotate(360deg); } }

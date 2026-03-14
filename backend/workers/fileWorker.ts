@@ -2,7 +2,7 @@ import { Worker, Job as BullJob } from 'bullmq';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import pdfParse from 'pdf-parse';
-import redis from '../config/redis';
+// import redis from '../config/redis';
 import prisma from '../config/db';
 import { JobPayload, ProcessingResult } from '../types';
 
@@ -107,12 +107,11 @@ const worker = new Worker<JobPayload>('file-processing', async (job: BullJob<Job
     throw err;
   }
 }, {
-  connection: redis,
-  concurrency: 3,
-  defaultJobOptions: {
-    attempts: 3,
-    backoff: { type: 'exponential', delay: 2000 },
+  connection: {
+    host: "127.0.0.1",
+    port: 6379
   },
+  concurrency: 3,
 });
 
 worker.on('completed', (job: BullJob<JobPayload>) => {
